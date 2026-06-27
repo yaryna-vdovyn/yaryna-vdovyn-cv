@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    /* Палітра для СВІТЛОЇ теми */
+    --bg-main: #f5eedf;         /* Світло-бежевий фон сторінки */
+    --bg-sidebar: #2b3a32;      /* Темно-зелений для бокової панелі */
+    --text-sidebar: #f5eedf;    /* Бежевий текст на темно-зеленому */
+    --bg-card: #ffffff;         /* Білий для основної картки (права колонка) */
+    --text-main: #2a2a2a;       /* Темно-сірий для зручного читання */
+    --text-muted: #626c66;      /* Приглушений зеленувато-сірий */
+    --accent: #c05c43;          /* Теракотовий акцент */
+    --accent-hover: #a14a33;    /* Темніший теракотовий для наведення */
+    --border-color: #e5dfd3;    /* Бежево-сірий бордер */
+    
+    /* Кольори для посилань */
+    --link-color: #d1c7ac;      /* Світло-бежевий для посилань */
+    --link-hover: #ffffff;      /* Чистий білий при наведенні */
+}
+
+[data-theme="dark"] {
+    /* Палітра для ТЕМНОЇ теми */
+    --bg-main: #121212;         /* Дуже темний, майже чорний фон сторінки */
+    --bg-sidebar: #1b2620;      /* Темно-зелений для бокової панелі залишаємо */
+    --bg-card: #262626;         /* Темно-графітовий для правої колонки (тепер чітко відрізняється!) */
+    --text-main: #f5eedf;       /* Бежевий текст */
+    --text-muted: #a3a3a3;      /* Нейтральний світло-сірий для приглушеного тексту */
+    --accent: #d86d53;          /* Яскравіший теракотовий */
+    --accent-hover: #e8866e;
+    --border-color: #3d3d3d;    /* Бордери адаптовані під сіру картку */
+    
+    /* Кольори для посилань у темній темі */
+    --link-color: #c4bca3;      
+    --link-hover: #ffffff;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.7;
+    transition: background-color 0.3s, color 0.3s;
+    padding: 20px;
+}
+
+/* Макет резюме */
+.cv-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    display: flex;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+/* Ліва колонка */
+.sidebar {
+    width: 35%;
+    background-color: var(--bg-sidebar);
+    color: var(--text-sidebar);
+    padding: 40px 30px;
+    transition: background-color 0.3s;
+}
+
+.profile-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-placeholder {
+    width: 160px; /* Збільшено розмір фотографії */
+    height: 160px; /* Збільшено розмір фотографії */
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.sidebar h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.sidebar-section {
+    margin-bottom: 30px;
+}
+
+.sidebar-section h3 {
+    color: var(--accent); /* Теракотові підзаголовки */
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(245, 238, 223, 0.1);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Стилі для посилань */
+.sidebar a {
+    color: var(--link-color);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Легке підкреслення */
+    transition: color 0.2s, border-bottom-color 0.2s;
+    padding-bottom: 1px;
+}
+
+.sidebar a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 8px;
+}
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills-tags span {
+    background-color: rgba(245, 238, 223, 0.1);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.skills-tags span:hover {
+    background-color: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(192, 92, 67, 0.3);
+}
+
+/* Права колонка */
+.main-content {
+    width: 65%;
+    padding: 60px 50px;
+}
+
+.summary-text {
+    font-size: 16px;
+    margin-bottom: 40px;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.section-title {
+    font-size: 22px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.experience-item, .education-item {
+    margin-bottom: 30px;
+    padding-left: 20px;
+    border-left: 3px solid var(--border-color);
+    position: relative;
+    transition: transform 0.3s ease, border-left-color 0.3s;
+}
+
+.experience-item:hover, .education-item:hover {
+    transform: translateX(5px);
+    border-left-color: var(--accent);
+}
+
+.experience-header, .education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+}
+
+.experience-header h4, .education-header h4 {
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.date {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+.company, .university {
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.duties-list {
+    padding-left: 20px;
+    color: var(--text-main);
+}
+
+.duties-list li {
+    margin-bottom: 8px;
+}
+
+/* Кнопка зміни теми */
+.theme-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s, color 0.3s;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Адаптивність для телефонів */
+@media (max-width: 768px) {
+    .cv-container {
+        flex-direction: column;
+    }
+    .sidebar, .main-content {
+        width: 100%;
+    }
+    .main-content {
+        padding: 40px 30px;
+    }
+    .experience-header, .education-header {
+        flex-direction: column;
+    }
+}
